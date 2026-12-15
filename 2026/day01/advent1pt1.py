@@ -34,11 +34,11 @@ def find_max_3(input_dict:dict):
     return int(array[0][0]) * int(array[1][0]) * int(array[2][0])
 
 def start(file_name:str):
-    find_max_3(parse_input(get_input(file_name)))
+    return find_max_3(parse_input(get_input(file_name)))
 
 
 #########
 # start #
 #########
 if __name__ == "__main__":
-    start("advent1.txt")
+    print(start("advent1.txt"))
