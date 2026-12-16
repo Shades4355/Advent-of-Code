@@ -13,7 +13,8 @@ def get_input(file_name: str) -> list:
     return array
 
 def count_squares(array: list, func: function) -> int:
-    '''Counts the number of unique squares that can be made from a given 2D array of characters. A square is defined as a set of four "#" characters that form the corners of a square.'''
+    '''Counts the number of unique squares that can be made from a given 2D array of characters. A square is defined as a set of four "#" characters that form the corners of a square.
+    Pass in a function that takes in an array, a list of 2 indices, and an int to check if a square is present'''
     count = 0
 
     for i, line in enumerate(array):
@@ -55,6 +56,7 @@ def find_square(array: list, ind: list, tries: int) -> bool:
     return False
 
 def start(file_name: str) -> int:
+    '''Take in a txt file and output the number of squares present'''
     return count_squares(get_input(file_name), find_square)
 
 
