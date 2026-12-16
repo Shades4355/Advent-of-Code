@@ -1,5 +1,6 @@
 import unittest
 from advent3pt1 import get_input, count_squares, find_square, start as start01
+from advent3pt2 import find_square as find_square02
 
 
 class TestDay03(unittest.TestCase):
@@ -91,6 +92,23 @@ class TestDay03(unittest.TestCase):
         self.assertFalse(find_square(self.test08, [0, 0], 5))
         self.assertFalse(find_square(self.test08, [4, 0], 1))
         self.assertFalse(find_square(self.test08, [4, 4], 1))
+
+    def test_find_square02(self):
+        # test 1 square
+        self.assertEqual(find_square02(get_input("test_inputs/one_square/day03_test01")), 1)
+        self.assertEqual(find_square02(get_input("test_inputs/one_square/day03_test09")), 1)
+        self.assertEqual(find_square02(get_input("test_inputs/one_square/day03_test10")), 1)
+        self.assertEqual(find_square02(get_input("test_inputs/one_square/day03_test11")), 1)
+
+        # test 6 squares
+        self.assertEqual(find_square02(get_input("test_inputs/six_square/day03_test12")), 6)
+        self.assertEqual(find_square02(get_input("test_inputs/six_square/day03_test13")), 6)
+
+        # test 5 squares
+        self.assertEqual(find_square02(get_input("test_inputs/six_square/day03_test14")), 5)
+
+        # test 196 squares
+        self.assertEqual(find_square02(get_input("test_inputs/six_square/day03_test15")), 196)
 
     def test_count_squares(self):
         # 1 squares each
