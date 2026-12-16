@@ -8,6 +8,8 @@ def get_input(file_name: str) -> list:
         for char in line.strip():
             array[i].append(char)
 
+    file.close()
+
     return array
 
 def count_squares(array: list) -> int:
@@ -18,8 +20,9 @@ def count_squares(array: list) -> int:
         for j, char in enumerate(line):
             if char == "#":
                 tries = 1 # tracks number of attempts to find a square starting from the current index
-                while find_square(array, [i, j], tries):
-                    count += 1
+                while tries + j < len(line):
+                    if find_square(array, [i, j], tries):
+                        count += 1
                     tries += 1
 
     return count

@@ -7,14 +7,113 @@ class TestDay03(unittest.TestCase):
     test01 = [["#", ".", ".", ".", "#"], [".", ".", ".", ".", "."], [".", ".", ".", ".", "."], [".", ".", ".", ".", "."], ["#", ".", ".", ".", "#"]]
     test02 = [[".", "#", ".", ".", "#"], [".", ".", ".", ".", "."], [".", ".", ".", ".", "."], [".", "#", ".", ".", "#"], [".", ".", ".", ".", "."]]
     test03 = [["#", ".", "#", "#", "#"], [".", "#", "#", ".", "#"], ["#", "#", ".", "#", "#"], [".", "#", ".", "#", "."], [".", "#", "#", ".", "#"]]
-
     # 2 squares each
-
+    test04 = [["#", ".", ".", "#"], [".", "#", "#", "."], [".", "#", "#", "."], ["#", ".", ".", "#"]]
+    test05 = [["#", ".", ".", ".", "#"], [".", ".", ".", ".", "."], [".", ".", "#", ".", "#"], [".", ".", ".", ".", "."], ["#", ".", "#", ".", "#"]]
+    test06 = [[".", "#", "#", ".", "."], [".", "#", "#", ".", "#"], [".", ".", ".", ".", "."], ["#", ".", "#", "#", "."], [".", ".", "#", "#", "."]]
+    # 5 squares
+    test07 = [["#", ".", "#", ".", "#"], [".", ".", ".", ".", "."], ["#", ".", "#", ".", "#"], [".", ".", ".", ".", "."], ["#", ".", "#", ".", "#"]]
+    # 30 squares
+    test08 = [["#", "#", "#", "#", "#"], ["#", "#", "#", "#", "#"], ["#", "#", "#", "#", "#"], ["#", "#", "#", "#", "#"], ["#", "#", "#", "#", "#"]]
 
     def test_get_input(self):
-        self.assertEqual(get_input("test_inputs/one_square/day03_test01.txt"), test01)
-        self.assertEqual(get_input("test_inputs/one_square/day03_test02.txt"), test02)
-        self.assertEqual(get_input("test_inputs/one_square/day03_test03.test03.txt"), test03)
+        # 1 square each
+        self.assertEqual(get_input("test_inputs/one_square/day03_test01.txt"), self.test01)
+        self.assertEqual(get_input("test_inputs/one_square/day03_test02.txt"), self.test02)
+        self.assertEqual(get_input("test_inputs/one_square/day03_test03.txt"), self.test03)
+        # 2 squares each
+        self.assertEqual(get_input("test_inputs/two_squares/day03_test04.txt"), self.test04)
+        self.assertEqual(get_input("test_inputs/two_squares/day03_test05.txt"), self.test05)
+        self.assertEqual(get_input("test_inputs/two_squares/day03_test06.txt"), self.test06)
+        # 5 squares each
+        self.assertEqual(get_input("test_inputs/five_squares/day03_test07.txt"), self.test07)
+        # 30 squares each
+        self.assertEqual(get_input("test_inputs/thirty_squares/day03_test08.txt"), self.test08)
+
+    def test_find_square(self):
+        # test 1 squares
+        self.assertTrue(find_square(self.test01, [0, 0], 1))
+        self.assertFalse(find_square(self.test01, [0, 0], 2)) # second pass should fail
+        self.assertFalse(find_square(self.test01, [0, 4], 1))
+        self.assertFalse(find_square(self.test01, [4, 0], 1)) # bottom row should always fail
+        self.assertFalse(find_square(self.test01, [4, 4], 1)) # bottom right corner should always fail
+
+        self.assertTrue(find_square(self.test02, [0, 1], 1))
+        self.assertFalse(find_square(self.test02, [0, 1], 2)) # second pass should fail
+        self.assertFalse(find_square(self.test02, [0, 4], 1)) # bottom right corner should always fail
+
+        self.assertFalse(find_square(self.test03, [1, 1], 1))
+        self.assertTrue(find_square(self.test03, [1, 1], 2))
+        self.assertFalse(find_square(self.test03, [1, 1], 3))
+        self.assertFalse(find_square(self.test03, [0, 0], 1))
+        self.assertFalse(find_square(self.test03, [0, 0], 2))
+        self.assertFalse(find_square(self.test03, [0, 0], 3))
+        self.assertFalse(find_square(self.test03, [0, 0], 4))
+
+        # test 2 squares
+        self.assertTrue(find_square(self.test04, [0, 0], 1))
+        self.assertFalse(find_square(self.test04, [0, 0], 2))
+        self.assertTrue(find_square(self.test04, [1, 1], 1))
+        self.assertFalse(find_square(self.test04, [1, 1], 2))
+        self.assertFalse(find_square(self.test04, [2, 1], 1))
+        self.assertFalse(find_square(self.test04, [3, 0], 1))
+        self.assertFalse(find_square(self.test04, [3, 3], 1))
+
+        self.assertTrue(find_square(self.test05, [0, 0], 1))
+        self.assertFalse(find_square(self.test05, [0, 0], 2))
+        self.assertTrue(find_square(self.test05, [2, 2], 1))
+        self.assertFalse(find_square(self.test05, [2, 2], 2))
+        self.assertFalse(find_square(self.test05, [0, 4], 1))
+        self.assertFalse(find_square(self.test05, [4, 0], 1))
+        self.assertFalse(find_square(self.test05, [4, 4], 1))
+
+        self.assertTrue(find_square(self.test06, [0, 1], 1))
+        self.assertFalse(find_square(self.test06, [0, 1], 2))
+        self.assertTrue(find_square(self.test06, [3, 2], 1))
+        self.assertFalse(find_square(self.test06, [3, 2], 2))
+        self.assertFalse(find_square(self.test06, [3, 0], 1))
+
+        # test 5 squares
+        self.assertTrue(find_square(self.test07, [0, 0], 1))
+        self.assertTrue(find_square(self.test07, [0, 0], 2))
+        self.assertFalse(find_square(self.test07, [0, 0], 3))
+        self.assertTrue(find_square(self.test07, [0, 2], 1))
+        self.assertFalse(find_square(self.test07, [0, 2], 2))
+        self.assertTrue(find_square(self.test07, [2, 0], 1))
+        self.assertFalse(find_square(self.test07, [2, 0], 2))
+        self.assertFalse(find_square(self.test07, [4, 0], 1))
+
+        # test 30 squares
+        self.assertTrue(find_square(self.test08, [0, 0], 1))
+        self.assertTrue(find_square(self.test08, [0, 0], 2))
+        self.assertTrue(find_square(self.test08, [0, 0], 3))
+        self.assertTrue(find_square(self.test08, [0, 0], 4))
+        self.assertFalse(find_square(self.test08, [0, 0], 5))
+        self.assertFalse(find_square(self.test08, [4, 0], 1))
+        self.assertFalse(find_square(self.test08, [4, 4], 1))
+
+    def test_count_squares(self):
+        # 1 squares each
+        self.assertEqual(count_squares(self.test01), 1)
+        self.assertEqual(count_squares(self.test02), 1)
+        self.assertEqual(count_squares(self.test03), 1)
+
+        # 2 squares each
+        self.assertEqual(count_squares(self.test04), 2)
+        self.assertEqual(count_squares(self.test05), 2)
+        self.assertEqual(count_squares(self.test06), 2)
+
+        # 5 squares each
+        self.assertEqual(count_squares(self.test07), 5)
+
+        # 30 squares each
+        self.assertEqual(count_squares(self.test08), 30)
+
+    def test_start01(self):
+        self.assertEqual(start01("test_inputs/one_square/day03_test01.txt"), 1)
+        self.assertEqual(start01("test_inputs/two_squares/day03_test04.txt"), 2)
+        self.assertEqual(start01("test_inputs/five_squares/day03_test07.txt"), 5)
+        self.assertEqual(start01("test_inputs/thirty_squares/day03_test08.txt"), 30)
 
 
 #########
