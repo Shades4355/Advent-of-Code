@@ -94,20 +94,20 @@ class TestDay03(unittest.TestCase):
 
     def test_count_squares(self):
         # 1 squares each
-        self.assertEqual(count_squares(self.test01), 1)
-        self.assertEqual(count_squares(self.test02), 1)
-        self.assertEqual(count_squares(self.test03), 1)
+        self.assertEqual(count_squares(self.test01, find_square), 1)
+        self.assertEqual(count_squares(self.test02, find_square), 1)
+        self.assertEqual(count_squares(self.test03, find_square), 1)
 
         # 2 squares each
-        self.assertEqual(count_squares(self.test04), 2)
-        self.assertEqual(count_squares(self.test05), 2)
-        self.assertEqual(count_squares(self.test06), 2)
+        self.assertEqual(count_squares(self.test04, find_square), 2)
+        self.assertEqual(count_squares(self.test05, find_square), 2)
+        self.assertEqual(count_squares(self.test06, find_square), 2)
 
         # 5 squares each
-        self.assertEqual(count_squares(self.test07), 5)
+        self.assertEqual(count_squares(self.test07, find_square), 5)
 
         # 30 squares each
-        self.assertEqual(count_squares(self.test08), 30)
+        self.assertEqual(count_squares(self.test08, find_square), 30)
 
     def test_start01(self):
         self.assertEqual(start01("test_inputs/one_square/day03_test01.txt"), 1)
