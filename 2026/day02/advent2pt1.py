@@ -14,7 +14,6 @@ def get_code(file_name:str):
 def run_bot(directions:list):
     '''return total distance the bot travels'''
     path = ["r", "o", "y", "g", "b", "v"]
-    bot_pos = "r"
     bot_traveled = 0
 
     '''for each direction, move the bot and add to the total distance traveled'''
