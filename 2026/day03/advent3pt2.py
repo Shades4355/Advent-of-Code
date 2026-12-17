@@ -23,16 +23,11 @@ def find_square02(array: list, ind: list, tries: int) -> bool:
                 return False
 
     if tracker[0] == i: # use pt 1 solution
-        if find_default_square(array, ind, tries):
-            return True
+        return find_default_square(array, ind, tries)
     elif tracker[1] < j: # rotate counter-clockwise
-        if find_square_counter_clockwise(array, ind, tracker):
-            return True
+        return find_square_counter_clockwise(array, ind, tracker)
     else: # rotate clockwise
-        if find_square_clockwise(array, ind, tracker):
-            return True
-
-    return False
+        return find_square_clockwise(array, ind, tracker)
 
 def find_square_clockwise(array: list, point_one: list, point_two: list) -> bool:
     '''Helper function to check for clockwise rotated squares'''
