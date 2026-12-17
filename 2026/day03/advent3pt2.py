@@ -1,6 +1,6 @@
 from advent3pt1 import get_input, count_squares, find_square as find_default_square
 
-def find_square(array: list, ind: list, tries: int) -> bool:
+def find_square02(array: list, ind: list, tries: int) -> bool:
     '''Return True/False based on if a square can be found, starting from a top/left corner. Allows for rotations'''
     i, j = ind
     tracker = [i, j]
@@ -15,10 +15,10 @@ def find_square(array: list, ind: list, tries: int) -> bool:
                     break
                 else: continue
         except IndexError:
+            tracker[0] += 1
+            tracker[1] = 0
             try:
-                tracker[0] += 1
-                tracker[1] = 0
-                continue
+                array[tracker[0]][tracker[1]]
             except IndexError:
                 return False
 
@@ -88,7 +88,7 @@ def find_square_counter_clockwise(array: list, point_one: list, point_two: list)
 
 def start(file_name: str) -> int:
     '''Take in a txt file and output the number of squares present'''
-    return count_squares(get_input(file_name), find_square)
+    return count_squares(get_input(file_name), find_square02)
 
 
 #########
