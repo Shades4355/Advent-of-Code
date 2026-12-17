@@ -120,8 +120,8 @@ class TestDay03(unittest.TestCase):
         self.assertFalse(find_square02(get_input("test_inputs/six_squares/day03_test13.txt"), [6, 4], 1))
 
         # test 5 squares
-        self.assertTrue(find_square02(get_input("test_inputs/five_squares/day03_test14.txt"), [1, 1], 1))
-        self.assertFalse(find_square02(get_input("test_inputs/five_squares/day03_test14.txt"), [1, 1], 2))
+        self.assertTrue(find_square02(get_input("test_inputs/five_squares/day03_test14.txt"), [1, 1], 2))
+        self.assertFalse(find_square02(get_input("test_inputs/five_squares/day03_test14.txt"), [1, 1], 1))
         self.assertFalse(find_square02(get_input("test_inputs/five_squares/day03_test14.txt"), [0, 0], 1))
 
         # test 196 squares
