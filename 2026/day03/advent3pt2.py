@@ -48,9 +48,9 @@ def find_square_clockwise(array: list, point_one: list, point_two: list) -> bool
 
     try:
         tracker = [tracker[0] + rot[1], tracker[1] - rot[0]]
-        if array[tracker] == "#":
+        if array[tracker[0]][tracker[1]] == "#":
             tracker = [tracker[0] - rot[0], tracker[1] - rot[1]]
-            if array[tracker]:
+            if array[tracker[0]][tracker[1]]:
                 return True
     except IndexError:
         return False
@@ -77,9 +77,9 @@ def find_square_counter_clockwise(array: list, point_one: list, point_two: list)
 
     try:
         tracker = [tracker[0] + rot[1], tracker[1] + rot[0]]
-        if array[tracker] == "#":
+        if array[tracker[0]][tracker[1]] == "#":
             tracker = [tracker[0] - rot[0], tracker[1] + rot[1]]
-            if array[tracker]:
+            if array[tracker[0]][tracker[1]]:
                 return True
     except IndexError:
         return False
