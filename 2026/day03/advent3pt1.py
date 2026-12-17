@@ -14,7 +14,7 @@ def get_input(file_name: str) -> list:
 
 def count_squares(array: list, func: function) -> int:
     '''Counts the number of unique squares that can be made from a given 2D array of characters. A square is defined as a set of four "#" characters that form the corners of a square.
-    Pass in a function that takes in an array, a list of 2 indices, and an int to check if a square is present'''
+    Pass in a function that takes in an array, a list of 2 indices, and outputs an int'''
     count = 0
 
     for i, line in enumerate(array):

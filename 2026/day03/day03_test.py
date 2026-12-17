@@ -1,6 +1,6 @@
 import unittest
 from advent3pt1 import get_input, count_squares, find_square, start as start01
-from advent3pt2 import find_square02, start as start02
+from advent3pt2 import find_square02, start as start02, count_squares02
 
 
 class TestDay03(unittest.TestCase):
@@ -95,40 +95,37 @@ class TestDay03(unittest.TestCase):
 
     def test_find_square02(self):
         # test 1 square
-        self.assertTrue(find_square02(get_input("test_inputs/one_square/day03_test01.txt"), [0, 0], 1))
-        self.assertFalse(find_square02(get_input("test_inputs/one_square/day03_test01.txt"), [0, 0], 2))
-        self.assertFalse(find_square02(get_input("test_inputs/one_square/day03_test01.txt"), [4, 0], 1))
-        self.assertFalse(find_square02(get_input("test_inputs/one_square/day03_test01.txt"), [4, 4], 1))
-        self.assertTrue(find_square02(get_input("test_inputs/one_square/day03_test09.txt"), [0, 1], 1))
-        self.assertFalse(find_square02(get_input("test_inputs/one_square/day03_test09.txt"), [0, 1], 2))
-        self.assertFalse(find_square02(get_input("test_inputs/one_square/day03_test09.txt"), [1, 4], 1))
-        self.assertTrue(find_square02(get_input("test_inputs/one_square/day03_test10.txt"), [0, 2], 1))
-        self.assertFalse(find_square02(get_input("test_inputs/one_square/day03_test10.txt"), [0, 2], 2))
-        self.assertFalse(find_square02(get_input("test_inputs/one_square/day03_test10.txt"), [4, 2], 1))
-        self.assertTrue(find_square02(get_input("test_inputs/one_square/day03_test11.txt"), [0, 4], 1))
-        self.assertFalse(find_square02(get_input("test_inputs/one_square/day03_test11.txt"), [0, 4], 2))
-        self.assertFalse(find_square02(get_input("test_inputs/one_square/day03_test11.txt"), [2, 0], 1))
-        self.assertFalse(find_square02(get_input("test_inputs/one_square/day03_test11.txt"), [6, 2], 1))
+        self.assertTrue(find_square02(get_input("test_inputs/one_square/day03_test09.txt"), [0, 1], 1, [])[0])
+        self.assertFalse(find_square02(get_input("test_inputs/one_square/day03_test09.txt"), [0, 1], 1, [[1, 4]])[0])
+        self.assertFalse(find_square02(get_input("test_inputs/one_square/day03_test09.txt"), [0, 1], 2, [])[0])
+        self.assertFalse(find_square02(get_input("test_inputs/one_square/day03_test09.txt"), [1, 4], 1, [])[0])
+        self.assertTrue(find_square02(get_input("test_inputs/one_square/day03_test10.txt"), [0, 2], 1, [])[0])
+        self.assertFalse(find_square02(get_input("test_inputs/one_square/day03_test10.txt"), [0, 2], 2, [])[0])
+        self.assertFalse(find_square02(get_input("test_inputs/one_square/day03_test10.txt"), [4, 2], 1, [])[0])
+        self.assertTrue(find_square02(get_input("test_inputs/one_square/day03_test11.txt"), [0, 4], 1, [])[0])
+        self.assertFalse(find_square02(get_input("test_inputs/one_square/day03_test11.txt"), [0, 4], 2, [])[0])
+        self.assertFalse(find_square02(get_input("test_inputs/one_square/day03_test11.txt"), [2, 0], 1, [])[0])
+        self.assertFalse(find_square02(get_input("test_inputs/one_square/day03_test11.txt"), [6, 2], 1, [])[0])
 
         # test 6 squares
-        self.assertTrue(find_square02(get_input("test_inputs/six_squares/day03_test12.txt"), [0, 0], 1))
-        self.assertTrue(find_square02(get_input("test_inputs/six_squares/day03_test12.txt"), [0, 0], 2))
-        self.assertFalse(find_square02(get_input("test_inputs/six_squares/day03_test12.txt"), [6, 0], 1))
-        self.assertFalse(find_square02(get_input("test_inputs/six_squares/day03_test12.txt"), [6, 6], 1))
-        self.assertTrue(find_square02(get_input("test_inputs/six_squares/day03_test13.txt"), [0, 2], 1))
-        self.assertFalse(find_square02(get_input("test_inputs/six_squares/day03_test13.txt"), [0, 2], 2))
-        self.assertFalse(find_square02(get_input("test_inputs/six_squares/day03_test13.txt"), [6, 4], 1))
+        self.assertTrue(find_square02(get_input("test_inputs/six_squares/day03_test12.txt"), [0, 0], 1, [])[0])
+        self.assertTrue(find_square02(get_input("test_inputs/six_squares/day03_test12.txt"), [0, 0], 2, [])[0])
+        self.assertFalse(find_square02(get_input("test_inputs/six_squares/day03_test12.txt"), [6, 0], 1, [])[0])
+        self.assertFalse(find_square02(get_input("test_inputs/six_squares/day03_test12.txt"), [6, 6], 1, [])[0])
+        self.assertTrue(find_square02(get_input("test_inputs/six_squares/day03_test13.txt"), [0, 2], 1, [])[0])
+        self.assertFalse(find_square02(get_input("test_inputs/six_squares/day03_test13.txt"), [0, 2], 2, [])[0])
+        self.assertFalse(find_square02(get_input("test_inputs/six_squares/day03_test13.txt"), [6, 4], 1, [])[0])
 
         # test 5 squares
-        self.assertTrue(find_square02(get_input("test_inputs/five_squares/day03_test14.txt"), [1, 1], 2))
-        self.assertFalse(find_square02(get_input("test_inputs/five_squares/day03_test14.txt"), [1, 1], 1))
-        self.assertFalse(find_square02(get_input("test_inputs/five_squares/day03_test14.txt"), [0, 0], 1))
+        self.assertTrue(find_square02(get_input("test_inputs/five_squares/day03_test14.txt"), [1, 1], 2, [])[0])
+        self.assertFalse(find_square02(get_input("test_inputs/five_squares/day03_test14.txt"), [1, 1], 1, [])[0])
+        self.assertFalse(find_square02(get_input("test_inputs/five_squares/day03_test14.txt"), [0, 0], 1, [])[0])
 
         # test 196 squares
-        self.assertTrue(find_square02(get_input("test_inputs/day03_test15.txt"), [0, 0], 1))
-        self.assertTrue(find_square02(get_input("test_inputs/day03_test15.txt"), [0, 0], 2))
-        self.assertTrue(find_square02(get_input("test_inputs/day03_test15.txt"), [0, 0], 3))
-        self.assertTrue(find_square02(get_input("test_inputs/day03_test15.txt"), [0, 0], 6))
+        self.assertTrue(find_square02(get_input("test_inputs/day03_test15.txt"), [0, 0], 1, [])[0])
+        self.assertTrue(find_square02(get_input("test_inputs/day03_test15.txt"), [0, 0], 2, [])[0])
+        self.assertTrue(find_square02(get_input("test_inputs/day03_test15.txt"), [0, 0], 3, [])[0])
+        self.assertTrue(find_square02(get_input("test_inputs/day03_test15.txt"), [0, 0], 6, [])[0])
 
     def test_count_squares(self):
         # 1 squares each
@@ -146,6 +143,23 @@ class TestDay03(unittest.TestCase):
 
         # 30 squares each
         self.assertEqual(count_squares(self.test08, find_square), 30)
+
+    def test_count_squares02(self):
+        # 1 square each
+        self.assertEqual(count_squares02(get_input("test_inputs/one_square/day03_test09.txt")), 1)
+        self.assertEqual(count_squares02(get_input("test_inputs/one_square/day03_test10.txt")), 1)
+        self.assertEqual(count_squares02(get_input("test_inputs/one_square/day03_test11.txt")), 1)
+
+        # 6 squares each
+        self.assertEqual(count_squares02(get_input("test_inputs/six_squares/day03_test12.txt")), 6)
+        self.assertEqual(count_squares02(get_input("test_inputs/six_squares/day03_test13.txt")), 6)
+
+        # 5 squares each
+        self.assertEqual(count_squares02(get_input("test_inputs/five_squares/day03_test14.txt")), 5)
+
+        # 196 squares each
+        self.assertEqual(count_squares02(get_input("test_inputs/day03_test15.txt")), 196)
+
 
     def test_start01(self):
         self.assertEqual(start01("test_inputs/one_square/day03_test01.txt"), 1)
