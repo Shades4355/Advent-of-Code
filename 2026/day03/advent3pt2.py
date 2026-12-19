@@ -15,14 +15,13 @@ def count_squares02(array: list) -> int:
                 while i_inc + i < len(array):
                     j_inc = 1
                     while j + j_inc < len(line):
-                        if array[i][j + j_inc] == "#":
+                        if array[i + i_inc][j + j_inc] == "#":
                             true_false, point = find_square02(array, [i, j], tries, found)
                             if true_false:
                                 count += 1
                                 found.append(point)
                             tries += 1
-                            j_inc += 1
-                        else: j_inc += 1
+                        j_inc += 1
                     i_inc += 1
 
     return count
@@ -39,10 +38,7 @@ def find_square02(array: list, ind: list, tries: int, found: list) -> list:
             if array[tracker[0]][tracker[1]] == "#":
                 checker -= 1
                 if checker == 0:
-                    if not tracker in found:
-                        break
-                    return [False, None]
-                else: continue
+                    break
         except IndexError:
             tracker[0] += 1
             tracker[1] = 0
@@ -54,11 +50,12 @@ def find_square02(array: list, ind: list, tries: int, found: list) -> list:
     if tracker[0] == i: # use pt 1 solution
         return [find_default_square(array, ind, tries), tracker]
     elif tracker[1] < j: # rotate counter-clockwise
-        return [find_square_counter_clockwise(array, ind, tracker), tracker]
-    else: # rotate clockwise
-        return [find_square_clockwise(array, ind, tracker), tracker]
+        return [find_square_counter_clockwise(array, ind, tracker, found), tracker]
+    elif tracker[1] > j: # rotate clockwise
+        return [find_square_clockwise(array, ind, tracker, found), tracker]
+    else: return [False, None] # top-right corner, default square orientation edge-case
 
-def find_square_clockwise(array: list, point_one: list, point_two: list) -> bool:
+def find_square_clockwise(array: list, point_one: list, point_two: list, found: list) -> bool:
     '''Helper function to check for clockwise rotated squares'''
     i, j = point_one
     tracker = point_two
@@ -66,38 +63,26 @@ def find_square_clockwise(array: list, point_one: list, point_two: list) -> bool
 
     try:
         tracker = [tracker[0] + rot[1], tracker[1] - rot[0]]
-        if array[tracker[0]][tracker[1]] == "#":
+        if array[tracker[0]][tracker[1]] == "#" and not tracker in found:
             tracker = [tracker[0] - rot[0], tracker[1] - rot[1]]
-            if array[tracker[0]][tracker[1]]:
+            if array[tracker[0]][tracker[1]] == "#" and not tracker in found:
                 return True
     except IndexError:
         return False
 
     return False
 
-def find_square_counter_clockwise(array: list, point_one: list, point_two: list) -> bool:
+def find_square_counter_clockwise(array: list, point_one: list, point_two: list, found: list) -> bool:
     '''Helper function to check for counter-clockwise rotated squares'''
-    ''' angled - counter-clockwise
-    [0, 3] %7 rot = [2, 4]
-    [2, 0] pos = [2, 0]
-    [6, 2] pos = [pos[0] + rot[1], pos[1] + rot[0]]
-    [4, 5] pos = [pos[0] - rot[0], pos[1] + rot[1]]
-    '''
-    ''' diamond - counter-clockwise
-    [0, 2] %5 rot = [2, 3]
-    [2, 0] pos = [2, 0]
-    [4, 2] pos = [pos[0] + rot[1], pos[1] + rot[0]]
-    [2, 4] pos = [pos[0] - rot[0], pos[1] + rot[1]]
-    '''
     i, j = point_one
     tracker = point_two
     rot = [point_two[0] - i, point_two[1] - j]
 
     try:
         tracker = [tracker[0] + rot[1], tracker[1] + rot[0]]
-        if array[tracker[0]][tracker[1]] == "#":
+        if array[tracker[0]][tracker[1]] == "#" and not tracker in found:
             tracker = [tracker[0] - rot[0], tracker[1] + rot[1]]
-            if array[tracker[0]][tracker[1]]:
+            if array[tracker[0]][tracker[1]] == "#" and not tracker in found:
                 return True
     except IndexError:
         return False
