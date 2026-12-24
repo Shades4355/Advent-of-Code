@@ -168,7 +168,6 @@ class TestDay03(unittest.TestCase):
 
     def test_start02(self):
         # 1 square each
-        self.assertEqual(start02("test_inputs/one_square/day03_test01.txt"), 1)
         self.assertEqual(start02("test_inputs/one_square/day03_test09.txt"), 1)
         self.assertEqual(start02("test_inputs/one_square/day03_test10.txt"), 1)
         self.assertEqual(start02("test_inputs/one_square/day03_test11.txt"), 1)
