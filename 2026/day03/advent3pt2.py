@@ -99,16 +99,16 @@ def find_square_counter_clockwise(array: list, point_one: list, point_two: list,
     return False
 
 def find_straight_square(array: list, point_one: list, point_two: list) -> bool:
-    i, j = point_one
-    tracker = point_two
+    i, j = point_one # top-left corner
+    tracker = point_two # top-right corner
     print(f"tracker: {tracker}")
     rot = [tracker[0] - i, tracker[1] - j]
 
     while True:
         try:
             tracker = [tracker[0], tracker[1] + 1]
-            if array[tracker[0]][tracker[1]] == "#":
-                if array[tracker[0]][tracker[1] + rot[1]] == "#":
+            if array[tracker[0]][tracker[1]] == "#": # bottom-left corner
+                if array[tracker[0]][tracker[1] + rot[1]] == "#": # bottom-right corner
                     return True
         except IndexError:
             try:
