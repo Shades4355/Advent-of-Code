@@ -1,5 +1,6 @@
 from advent3pt1 import get_input, find_square as find_default_square
 
+# TODO: delete print statements
 
 def count_squares02(array: list) -> int:
     '''Counts the number of unique squares that can be made from a given 2D array of characters. A square is defined as a set of four "#" characters that form the corners of a square.
@@ -19,7 +20,13 @@ def count_squares02(array: list) -> int:
                             true_false, point = find_square02(array, [i, j], tries, found)
                             if true_false:
                                 count += 1
+                                if not [i, j] in found: found.append([i, j])
                                 found.append(point)
+                                print("~~~~~~~~~~~~~~~~~~~~~~~~")
+                                print(f"top/left: {i}, {j}")
+                                print(f"point: {point}")
+                                print(f"found: {found}")
+                                print()
                             tries += 1
                         j_inc += 1
                     i_inc += 1
@@ -38,7 +45,9 @@ def find_square02(array: list, ind: list, tries: int, found: list) -> list:
             if array[tracker[0]][tracker[1]] == "#":
                 checker -= 1
                 if checker == 0:
-                    break
+                    if not tracker in found:
+                        break
+                    else: return [False, None]
         except IndexError:
             tracker[0] += 1
             tracker[1] = 0
@@ -48,7 +57,7 @@ def find_square02(array: list, ind: list, tries: int, found: list) -> list:
                 return [False, None]
 
     if tracker[0] == i: # use pt 1 solution
-        return [find_default_square(array, ind, tries), tracker]
+        return [find_straight_square(array, ind, tracker), tracker]
     elif tracker[1] < j: # rotate counter-clockwise
         return [find_square_counter_clockwise(array, ind, tracker, found), tracker]
     elif tracker[1] > j: # rotate clockwise
@@ -59,7 +68,7 @@ def find_square_clockwise(array: list, point_one: list, point_two: list, found: 
     '''Helper function to check for clockwise rotated squares'''
     i, j = point_one
     tracker = point_two
-    rot = [point_two[0] - i, point_two[1] - j]
+    rot = [tracker[0] - i, tracker[1] - j]
 
     try:
         tracker = [tracker[0] + rot[1], tracker[1] - rot[0]]
@@ -76,7 +85,7 @@ def find_square_counter_clockwise(array: list, point_one: list, point_two: list,
     '''Helper function to check for counter-clockwise rotated squares'''
     i, j = point_one
     tracker = point_two
-    rot = [point_two[0] - i, point_two[1] - j]
+    rot = [tracker[0] - i, tracker[1] - j]
 
     try:
         tracker = [tracker[0] + rot[1], tracker[1] + rot[0]]
@@ -89,8 +98,29 @@ def find_square_counter_clockwise(array: list, point_one: list, point_two: list,
 
     return False
 
+def find_straight_square(array: list, point_one: list, point_two: list) -> bool:
+    i, j = point_one
+    tracker = point_two
+    print(f"tracker: {tracker}")
+    rot = [tracker[0] - i, tracker[1] - j]
+
+    while True:
+        try:
+            tracker = [tracker[0], tracker[1] + 1]
+            if array[tracker[0]][tracker[1]] == "#":
+                if array[tracker[0]][tracker[1] + rot[1]] == "#":
+                    return True
+        except IndexError:
+            try:
+                tracker = [tracker[0] + 1, 0]
+                array[tracker[0]][tracker[1]]
+            except IndexError:
+                return False
+
 def start(file_name: str) -> int:
     '''Take in a txt file and output the number of squares present'''
+    print()
+    print(file_name)
     return count_squares02(get_input(file_name))
 
 
